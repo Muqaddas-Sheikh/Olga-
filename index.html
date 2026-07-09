@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Olga Cerafima Gabrielle — Author, Speaker &amp; Voice of the Hotspot Movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#5C1830;
+    --ink-soft:#712140;
+    --oxblood:#B8406A;
+    --oxblood-deep:#943453;
+    --gold:#E8789C;
+    --gold-soft:#FAC5D2;
+    --parchment:#FFFFFF;
+    --parchment-dim:#FDEEF2;
+    --text-ink:#3A0F20;
+    --stone:#8A5468;
+    --stone-light:#F3C3D2;
+    --line:rgba(92,24,48,0.14);
+    --line-dark:rgba(255,255,255,0.16);
+    --display:'Fraunces', serif;
+    --body:'Inter', sans-serif;
+    --mono:'Space Mono', monospace;
+    --container: 1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--text-ink);
+    background:var(--parchment);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:var(--gold);
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--gold);
+    display:inline-block;
+  }
+  .eyebrow.dark{color:var(--oxblood);}
+  .eyebrow.dark::before{background:var(--oxblood);}
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:500;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+  em, i.accent{
+    font-style:italic;
+    font-weight:500;
+    color:var(--oxblood);
+  }
+  .dark em, .dark i.accent{color:var(--gold-soft);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 30px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  .btn-solid{
+    background:var(--oxblood);
+    color:var(--parchment);
+    border:1px solid var(--oxblood);
+  }
+  .btn-solid:hover{background:var(--oxblood-deep);border-color:var(--oxblood-deep);}
+  .btn-outline{
+    border:1px solid var(--line);
+    color:var(--text-ink);
+  }
+  .btn-outline:hover{border-color:var(--oxblood);color:var(--oxblood);}
+  .btn-gold{
+    background:var(--gold);
+    color:var(--ink);
+    border:1px solid var(--gold);
+  }
+  .btn-gold:hover{background:var(--gold-soft);border-color:var(--gold-soft);}
+  .btn-ghost-dark{
+    border:1px solid var(--line-dark);
+    color:var(--parchment);
+  }
+  .btn-ghost-dark:hover{border-color:var(--gold);color:var(--gold-soft);}
+
+  .btn-anim{position:relative;overflow:hidden;transition:transform .3s ease, box-shadow .3s ease;}
+  .btn-anim:hover{transform:translateY(-3px);}
+  .btn-anim::after{
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform:skewX(-20deg);transition:left .65s ease;
+  }
+  .btn-anim:hover::after{left:130%;}
+  .btn-gold.btn-anim{animation:btnPulse 2.6s ease-in-out infinite;}
+  .btn-gold.btn-anim:hover{box-shadow:0 14px 28px -10px rgba(232,120,156,0.55);}
+  @keyframes btnPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(232,120,156,0.45);}
+    50%{box-shadow:0 0 0 9px rgba(232,120,156,0);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .btn-gold.btn-anim{animation:none;}
+    .btn-anim::after{display:none;}
+  }
+
+  /* ===== Scroll reveal ===== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ===== Signal rings signature motif ===== */
+  .signal{
+    position:absolute;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    opacity:0;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%{transform:scale(0.85);opacity:0;}
+    30%{opacity:0.55;}
+    100%{transform:scale(1.35);opacity:0;}
+  }
+  .signal-set .signal{animation:pulse 6s ease-out infinite;}
+  .signal-set .signal:nth-child(1){animation-delay:0s;}
+  .signal-set .signal:nth-child(2){animation-delay:2s;}
+  .signal-set .signal:nth-child(3){animation-delay:4s;}
+  @media (prefers-reduced-motion: reduce){
+    .signal-set .signal{animation:none;opacity:0.18;}
+  }
+
+  /* ===== Nav ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:background .3s ease, padding .3s ease, border-color .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(92,24,48,0.92);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-color:var(--line-dark);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo{
+    font-family:var(--display);
+    font-size:19px;
+    letter-spacing:0.04em;
+    color:var(--parchment);
+    display:flex;flex-direction:column;
+    line-height:1.15;
+  }
+  .logo small{
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.24em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-top:3px;
+  }
+  nav.primary-nav{display:flex;align-items:center;gap:36px;}
+  nav.primary-nav a{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--stone-light);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav.primary-nav a:hover{color:var(--parchment);}
+  nav.primary-nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .25s ease;
+  }
+  nav.primary-nav a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;width:26px;}
+  .menu-toggle span{height:1px;background:var(--parchment);display:block;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:radial-gradient(ellipse at 78% 30%, #081A33 0%, var(--ink) 55%);
+    color:var(--parchment);
+    padding:180px 0 120px;
+    overflow:hidden;
+  }
+  .hero .signal-set{position:absolute;right:6%;top:18%;width:520px;height:520px;}
+  .hero .signal{left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1.05fr;
+    gap:56px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(38px,5.4vw,68px);
+    font-weight:700;
+    color:var(--parchment);
+    margin:0 0 26px;
+  }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--stone-light);
+    max-width:480px;
+    margin-bottom:38px;
+  }
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap;}
+
+  .beacon{
+    position:relative;
+    width:100%;
+    max-width:520px;
+    aspect-ratio:3/3.75;
+    margin:0 auto;
+    justify-self:center;
+  }
+  .beacon-frame{
+    position:absolute;inset:0;
+    border:1px solid var(--line-dark);
+    border-radius:4px;
+  }
+  .beacon-portrait{
+    position:absolute;
+    inset:14px;
+    border-radius:2px;
+    background:#5C1830;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .beacon-portrait img{
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:top center;
+  }
+  .beacon-portrait::after{
+    content:"";
+    position:absolute;left:50%;bottom:-40%;
+    width:220%;aspect-ratio:1;
+    transform:translateX(-50%);
+    background:radial-gradient(circle, rgba(232,120,156,0.32) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .beacon-tag{
+    position:absolute;bottom:-18px;left:18px;
+    background:var(--gold);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    padding:9px 14px;
+  }
+
+  /* ===== Section basics ===== */
+  section{padding:110px 0;position:relative;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,42px);
+    margin-top:18px;
+    color:var(--text-ink);
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--stone);
+    font-size:16px;
+    max-width:520px;
+  }
+
+  /* ===== Movement / video section ===== */
+  .movement{
+    background:var(--ink);
+    color:var(--parchment);
+  }
+  .movement-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .movement h2{
+    color:var(--parchment);
+    font-size:clamp(26px,3.2vw,38px);
+    margin-top:18px;
+  }
+  .movement p.lede{color:var(--stone-light);}
+  .video-card{
+    position:relative;
+    display:block;
+    aspect-ratio:16/9;
+    border-radius:4px;
+    overflow:hidden;
+    border:1px solid var(--line-dark);
+  }
+  .video-card img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .video-card:hover img{transform:scale(1.04);}
+  .video-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(92,24,48,0.12) 0%, rgba(92,24,48,0.78) 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:16px;
+    text-align:center;
+    padding:20px;
+  }
+  .play-btn{
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--gold);
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;
+    padding-left:4px;
+  }
+  .video-caption{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--parchment);
+    line-height:1.6;
+  }
+  .video-caption small{color:var(--stone-light);text-transform:none;font-family:var(--body);letter-spacing:0;font-size:12px;}
+
+  /* ===== Mission strip ===== */
+  .mission{
+    background:var(--parchment-dim);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:90px 0;
+  }
+  .mission .wrap{
+    display:grid;
+    grid-template-columns:0.4fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .mission blockquote{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:clamp(24px,3vw,34px);
+    line-height:1.35;
+    color:var(--text-ink);
+  }
+  .mission blockquote span{color:var(--oxblood);}
+
+  /* ===== Books ===== */
+  .book-row{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:64px;
+    align-items:center;
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .book-row:first-of-type{padding-top:0;}
+  .book-row:last-of-type{border-bottom:none;}
+  .book-row.reverse{grid-template-columns:1fr 280px;}
+  .book-row.reverse .book-cover{order:2;}
+  .book-row.reverse .book-copy{order:1;}
+
+  .book-cover{
+    position:relative;
+    aspect-ratio:3/4.4;
+    border-radius:2px;
+    padding:30px 24px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 30px 60px -20px rgba(20,17,14,0.35);
+  }
+  .book-cover .corner{
+    position:absolute;top:14px;right:14px;
+    width:26px;height:26px;
+    border-top:1px solid;border-right:1px solid;
+    opacity:0.55;
+  }
+  .book-cover .b-eyebrow{
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  }
+  .book-cover .b-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:26px;
+    line-height:1.12;
+  }
+  .book-cover .b-sub{
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+  }
+  .cover-a{background:linear-gradient(160deg, #123262 0%, #5C1830 70%);color:var(--parchment);}
+  .cover-a .corner{border-color:var(--gold);}
+  .cover-a .b-eyebrow{color:var(--gold);}
+  .cover-a .b-sub{color:var(--stone-light);}
+
+  .cover-b{background:linear-gradient(160deg, #1E4D8B 0%, #5C1830 75%);color:var(--parchment);}
+  .cover-b .corner{border-color:rgba(255,255,255,0.6);}
+  .cover-b .b-eyebrow{color:var(--gold-soft);}
+  .cover-b .b-sub{color:rgba(255,255,255,0.7);}
+
+  .cover-c{background:linear-gradient(160deg, #F2F5FA 0%, #DCE6F5 100%);color:var(--text-ink);}
+  .cover-c .corner{border-color:var(--oxblood);}
+  .cover-c .b-eyebrow{color:var(--oxblood);}
+  .cover-c .b-sub{color:var(--stone);}
+
+  .cover-photo{
+    padding:0;
+    background:#5C1830;
+  }
+  .cover-photo img{
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  .cover-photo .photo-label{
+    position:absolute;left:0;right:0;bottom:0;
+    background:linear-gradient(to top, rgba(92,24,48,0.92), transparent);
+    padding:20px 20px 16px;
+    color:var(--parchment);
+  }
+  .cover-photo .b-eyebrow{color:var(--gold-soft);}
+  .cover-photo .b-title{font-size:19px;}
+
+  .book-status{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--gold);
+    background:rgba(184,64,106,0.08);
+    border:1px solid rgba(184,64,106,0.22);
+    color:var(--oxblood);
+    display:inline-block;
+    padding:6px 12px;
+    margin-bottom:16px;
+  }
+  .book-copy h3{font-size:clamp(24px,3vw,34px);margin-bottom:8px;}
+  .book-copy .series-link{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.08em;
+    color:var(--stone);text-transform:uppercase;margin-bottom:18px;display:inline-block;
+  }
+  .book-copy .series-link a{color:var(--oxblood);border-bottom:1px solid currentColor;}
+  .book-copy .strap{
+    font-family:var(--display);font-style:italic;font-size:19px;color:var(--oxblood);margin-bottom:16px;
+  }
+  .book-copy p{color:var(--stone);max-width:520px;margin-bottom:26px;}
+  .book-actions{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* ===== BUILD framework ===== */
+  .build{
+    background:var(--ink);
+    color:var(--parchment);
+  }
+  .build .section-head h2, .build .section-head p{color:var(--parchment);}
+  .build .section-head p{color:var(--stone-light);}
+  .build-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  .build-cell{
+    background:var(--ink);
+    padding:36px 24px;
+    min-height:230px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .25s ease;
+  }
+  .build-cell:hover{background:var(--ink-soft);}
+  .build-cell .letter{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:44px;
+    color:var(--gold);
+  }
+  .build-cell h4{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    margin-top:20px;margin-bottom:10px;
+    color:var(--parchment);
+  }
+  .build-cell p{font-size:13.5px;color:var(--stone-light);line-height:1.55;}
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-portrait{
+    position:relative;
+    aspect-ratio:4/5;
+    background:#5C1830;
+    border-radius:2px;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .about-portrait img{
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:top center;
+  }
+  .about-portrait::before{
+    content:"";position:absolute;inset:16px;border:1px solid rgba(232,120,156,0.32);
+    z-index:2;pointer-events:none;
+  }
+  .about-copy .eyebrow{margin-bottom:18px;}
+  .about-copy h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px;}
+  .about-copy p{color:var(--stone);margin-bottom:18px;max-width:520px;}
+  .about-copy p strong{color:var(--text-ink);font-weight:600;}
+
+  /* ===== Blog ===== */
+  .blog-list{border-top:1px solid var(--line);}
+  .blog-item{
+    display:grid;
+    grid-template-columns:160px 1fr auto;
+    gap:32px;
+    align-items:baseline;
+    padding:34px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .25s ease;
+  }
+  .blog-item:hover{padding-left:12px;}
+  .blog-date{
+    font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--stone);
+  }
+  .blog-item h3{font-size:21px;font-weight:500;margin-bottom:8px;}
+  .blog-item p{color:var(--stone);font-size:14.5px;max-width:560px;}
+  .blog-arrow{
+    font-family:var(--mono);font-size:12px;color:var(--oxblood);
+    align-self:center;
+  }
+
+  /* ===== Newsletter ===== */
+  .newsletter{
+    background:var(--oxblood);
+    color:var(--parchment);
+    position:relative;
+    overflow:hidden;
+  }
+  .newsletter .signal-set{position:absolute;left:-8%;top:-30%;width:420px;height:420px;}
+  .newsletter .signal{border-color:rgba(255,255,255,0.5);left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);}
+  .newsletter .wrap{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+  }
+  .newsletter h2{font-size:clamp(24px,3vw,32px);color:var(--parchment);margin-bottom:8px;}
+  .newsletter p{color:rgba(255,255,255,0.75);}
+  .news-form{display:flex;gap:0;min-width:380px;}
+  .news-form input{
+    flex:1;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.35);
+    border-right:none;
+    color:var(--parchment);
+    padding:16px 18px;
+    font-family:var(--body);
+    font-size:14px;
+  }
+  .news-form input::placeholder{color:rgba(255,255,255,0.5);}
+  .news-form button{
+    background:var(--gold);
+    color:var(--ink);
+    padding:0 26px;
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+    transition:background .25s ease;
+  }
+  .news-form button:hover{background:var(--gold-soft);}
+
+  /* ===== Contact ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.75fr 1.25fr;
+    gap:64px;
+  }
+  .contact-info h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px;}
+  .contact-info p{color:var(--stone);margin-bottom:32px;max-width:380px;}
+  .contact-detail{margin-bottom:20px;}
+  .contact-detail .eyebrow{margin-bottom:6px;}
+  .contact-detail div{font-size:15px;color:var(--text-ink);}
+
+  form.contact-form{display:flex;flex-direction:column;gap:22px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .field label{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--stone);display:block;margin-bottom:10px;
+  }
+  .field input,.field textarea{
+    width:100%;
+    border:1px solid var(--line);
+    background:transparent;
+    padding:14px 16px;
+    font-family:var(--body);font-size:14px;color:var(--text-ink);
+    border-radius:2px;
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+  .field textarea{resize:vertical;min-height:130px;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--ink);
+    color:var(--stone-light);
+    padding:70px 0 30px;
+  }
+  .footer-top{
+    display:grid;
+    grid-template-columns:1.3fr repeat(3,1fr);
+    gap:48px;
+    padding-bottom:50px;
+    border-bottom:1px solid var(--line-dark);
+    margin-bottom:30px;
+  }
+  .footer-logo{font-family:var(--display);font-size:22px;color:var(--parchment);margin-bottom:14px;}
+  .footer-top p{font-size:14px;color:var(--stone-light);max-width:300px;}
+  .footer-col h5{
+    font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:18px;
+  }
+  .footer-col a{display:block;font-size:14px;color:var(--stone-light);margin-bottom:12px;transition:color .2s ease;}
+  .footer-col a:hover{color:var(--parchment);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-family:var(--mono);font-size:11px;letter-spacing:0.05em;color:var(--stone);
+  }
+  .footer-bottom a{color:var(--stone);}
+  .footer-bottom a:hover{color:var(--parchment);}
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .beacon{grid-row:1;max-width:280px;margin-bottom:20px;}
+    .hero{padding:150px 0 90px;text-align:left;}
+    .movement-grid{grid-template-columns:1fr;gap:36px;}
+    .mission .wrap{grid-template-columns:1fr;gap:24px;}
+    .book-row, .book-row.reverse{grid-template-columns:1fr;}
+    .book-row.reverse .book-cover, .book-row.reverse .book-copy{order:initial;}
+    .book-cover{max-width:260px;}
+    .build-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .about-portrait{max-width:320px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr 1fr;}
+    .newsletter .wrap{grid-template-columns:1fr;}
+    .news-form{min-width:0;}
+  }
+
+  @media (max-width: 720px){
+    nav.primary-nav{
+      position:fixed;top:0;right:0;height:100vh;width:78%;
+      background:var(--ink);
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:center;
+      gap:26px;
+      padding:40px;
+      transform:translateX(100%);
+      transition:transform .35s ease;
+      border-left:1px solid var(--line-dark);
+    }
+    nav.primary-nav.open{transform:translateX(0);}
+    .menu-toggle{display:flex;}
+    .nav-cta .btn-outline{display:none;}
+    .blog-item{grid-template-columns:1fr;gap:8px;}
+    .blog-arrow{display:none;}
+    .build-grid{grid-template-columns:1fr;}
+    .footer-top{grid-template-columns:1fr;gap:32px;}
+    section{padding:76px 0;}
+    .book-row{gap:32px;padding:40px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="#top" class="logo">Olga Cerafima Gabrielle<small>Author · Speaker · Life Coach</small></a>
+    <nav class="primary-nav" id="primaryNav">
+      <a href="#books">Books</a>
+      <a href="#build">B.U.I.L.D.</a>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline" style="border-color:rgba(255,255,255,0.35);color:#FFFFFF;">Book Olga</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="signal-set">
+    <span class="signal"></span><span class="signal"></span><span class="signal"></span>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Every vision needs a builder. Every builder needs a signal.</h1>
+      <p class="lede">Dr. Olga Cerafima Gabrielle equips leaders, entrepreneurs, and believers to build lives, ministries, and companies rooted in clarity, faith, and lasting structure.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-gold btn-anim">Bring Olga to Your Stage</a>
+        <a href="#books" class="btn btn-ghost-dark btn-anim">Explore the Books</a>
+      </div>
+    </div>
+    <div class="beacon">
+      <div class="beacon-frame"></div>
+      <div class="beacon-portrait">
+        <img src="https://d1an6hb2j63rg7.cloudfront.net/IMG_9093_24aed38391.jpeg" alt="Dr. Olga Cerafima Gabrielle">
+      </div>
+      <span class="beacon-tag">Becoming A Global Hotspot Leader</span>
+    </div>
+  </div>
+</section>
+
+<section class="movement">
+  <div class="wrap movement-grid">
+    <div>
+      <span class="eyebrow">The Hotspot Movement</span>
+      <h2>If you're building your life, your voice, or your leadership — <em>this message will challenge and realign you.</em></h2>
+      <p class="lede" style="margin-top:18px;">The movement begins. 🔥</p>
+      <a href="#about" class="btn btn-ghost-dark" style="margin-top:28px;">About</a>
+    </div>
+    <a class="video-card" href="https://hotspotmovement.com/" target="_blank" rel="noopener">
+      <img src="https://d1an6hb2j63rg7.cloudfront.net/IMG_9093_24aed38391.jpeg" alt="Becoming A Global Hotspot Leader">
+      <span class="video-overlay">
+        <span class="play-btn">▶</span>
+        <span class="video-caption">Becoming A Global Hotspot Leader<br><small>A Channel About Leadership</small></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section class="mission">
+  <div class="wrap">
+    <span class="eyebrow dark">The Message</span>
+    <blockquote>
+      "You were not made to search for the signal. <span>You were made to be one</span> — broadcasting clarity, faith, and structure into every room you enter."
+    </blockquote>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">Books &amp; Frameworks</span>
+      <h2>Three works. One blueprint for lasting impact.</h2>
+      <p>From boardroom strategy to spiritual identity, each release builds on the last — a complete architecture for the life you're constructing.</p>
+    </div>
+
+    <div class="book-row">
+      <div class="book-cover cover-photo">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=600,h=880,fit=crop/7Gr5g27g999GzoYM/bc2ad11e-9a15-460b-aa69-9cd00f4c04fd-H8WJ2IZuoKBDFvmb.png" alt="CEO B.U.I.L.D. Framework — book by Dr. Olga Cerafima Gabrielle">
+        <div class="photo-label">
+          <div class="b-eyebrow">Building to Become — Book One</div>
+          <div class="b-title">CEO B.U.I.L.D.<br>Framework</div>
+        </div>
+      </div>
+      <div class="book-copy">
+        <span class="book-status">New Release · Ebook Live, Print Coming Soon</span>
+        <h3>The CEO B.U.I.L.D. Framework</h3>
+        <span class="series-link">From the series <a href="#build">Building to Become →</a></span>
+        <p class="strap">If your life were a business — would it survive your leadership?</p>
+        <p>A strategic blueprint for life and leadership, designed to help you create with clarity, execute with intention, and optimize what you build — before the foundation cracks under weight it was never meant to carry.</p>
+        <div class="book-actions">
+          <a href="#" class="btn btn-solid">Buy Now</a>
+          <a href="#" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-row reverse">
+      <div class="book-cover cover-photo">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=600,h=880,fit=crop/7Gr5g27g999GzoYM/8f5ca055-66f5-458a-a6ce-7c2122f02f4c-dhYCXHAZzHBVRQu6.png" alt="Divine Hotspot Always Connected — book by Dr. Olga Cerafima Gabrielle">
+        <div class="photo-label">
+          <div class="b-eyebrow">Signal &amp; Presence</div>
+          <div class="b-title">Divine Hotspot<br>Always Connected</div>
+        </div>
+      </div>
+      <div class="book-copy">
+        <span class="book-status">Available Now</span>
+        <h3>Divine Hotspot: Always Connected</h3>
+        <span class="series-link">Standalone Release</span>
+        <p class="strap">Why settle for ordinary when you were designed to be a catalyst for the extraordinary?</p>
+        <p>Not just connected. Not just searching. You were created to live always connected — to broadcast God's presence, carry His wisdom, and shine His light wherever you go. A bold, modern metaphor for believers who refuse to lose signal.</p>
+        <div class="book-actions">
+          <a href="#" class="btn btn-solid">Buy Now</a>
+          <a href="#" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="book-cover cover-photo">
+        <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=600,h=880,fit=crop/7Gr5g27g999GzoYM/9408d42b-2595-4a47-8828-11b3932a3c98-6a4Z4WAl9NVZbhku.png" alt="Building to Become — book by Dr. Olga Cerafima Gabrielle">
+        <div class="photo-label">
+          <div class="b-eyebrow">Building to Become — Book Two</div>
+          <div class="b-title">Building<br>to Become</div>
+        </div>
+      </div>
+      <div class="book-copy">
+        <span class="book-status">Upcoming Release</span>
+        <h3>Building to Become: A Blueprint to Renew Your Mindset</h3>
+        <span class="series-link">From the series <a href="#build">Building to Become →</a></span>
+        <p class="strap">Strengthen your identity. Build what your vision requires.</p>
+        <p>For accomplished professionals who achieved success yet know they were made for more than building someone else's vision. Rooted in lived experience rather than theory, this message explores the essential flow of lasting impact.</p>
+        <div class="book-actions">
+          <a href="#" class="btn btn-outline">Notify Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Framework</span>
+      <h2>B.U.I.L.D. — five disciplines of a life that holds weight.</h2>
+      <p>The same acronym anchors every book, keynote, and coaching engagement Olga leads.</p>
+    </div>
+    <div class="build-grid">
+      <div class="build-cell">
+        <span class="letter">B</span>
+        <div>
+          <h4>Blueprint</h4>
+          <p>Define the vision before you pour the foundation. Clarity precedes construction.</p>
+        </div>
+      </div>
+      <div class="build-cell">
+        <span class="letter">U</span>
+        <div>
+          <h4>Understand</h4>
+          <p>Know the terrain — your calling, your market, your limits — before you break ground.</p>
+        </div>
+      </div>
+      <div class="build-cell">
+        <span class="letter">I</span>
+        <div>
+          <h4>Implement</h4>
+          <p>Execute with intention. A plan unbuilt is only ever a wish.</p>
+        </div>
+      </div>
+      <div class="build-cell">
+        <span class="letter">L</span>
+        <div>
+          <h4>Lead</h4>
+          <p>Structures need stewards. Lead the people inside what you've built.</p>
+        </div>
+      </div>
+      <div class="build-cell">
+        <span class="letter">D</span>
+        <div>
+          <h4>Discern</h4>
+          <p>Stay connected to the signal that started it all — and keep optimizing what you built.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-portrait">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=960,fit=crop/7Gr5g27g999GzoYM/img_3034-ueBE2wUJHGc6p6HB.JPG" alt="Dr. Olga Cerafima Gabrielle Bezrukova">
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow dark">About Olga</span>
+      <h2>Refugee camps to global stages — a life built on signal.</h2>
+      <p><strong>Dr. Olga Cerafima Gabrielle Bezrukova</strong> is an author, speaker, life coach, creator, and faith-based builder of structures and people. She equips believers, leaders, entrepreneurs, and visionaries to live fully connected to God's presence while building lives of purpose, clarity, structure, and lasting impact.</p>
+      <p>Born in Russia, Olga's family fled persecution and lived in refugee camps across Europe before finding freedom — an origin that still shapes the resilience at the center of every framework she teaches today.</p>
+      <a href="#" class="btn btn-outline">Read the Full Story</a>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow dark">From the Blog</span>
+      <h2>Notes on building, broadcasting, and becoming.</h2>
+    </div>
+    <div class="blog-list">
+      <a href="#" class="blog-item">
+        <span class="blog-date">May 18, 2026</span>
+        <div>
+          <h3>CEO B.U.I.L.D. Framework — Soft Launch</h3>
+          <p>I'm excited to announce that the CEO B.U.I.L.D. Framework is now available as an ebook on Amazon and eBook Hotspot. This is the first release in the Building to Become series.</p>
+        </div>
+        <span class="blog-arrow">Read →</span>
+      </a>
+      <a href="#" class="blog-item">
+        <span class="blog-date">Feb 8, 2026</span>
+        <div>
+          <h3>An Excerpt From "Jesus Loves You"</h3>
+          <p>Hello friends and family — sharing a draft excerpt from a book I'm currently writing, with the first volume scheduled to publish later this year. This is a moment, not a finished manuscript.</p>
+        </div>
+        <span class="blog-arrow">Read →</span>
+      </a>
+      <a href="#" class="blog-item">
+        <span class="blog-date">Dec 15, 2025</span>
+        <div>
+          <h3>Divine Hotspot Now on Barnes &amp; Noble</h3>
+          <p>There's a unique kind of joy that rises when something God whispered in your spirit shows up in the natural. That's what this moment feels like.</p>
+        </div>
+        <span class="blog-arrow">Read →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <div class="signal-set"><span class="signal"></span><span class="signal"></span><span class="signal"></span></div>
+  <div class="wrap">
+    <div>
+      <h2>Stay on frequency.</h2>
+      <p>News, early releases, and speaking dates — straight to your inbox.</p>
+    </div>
+    <form class="news-form" onsubmit="return false;">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow dark">Get in Touch</span>
+      <h2>Have a vision, calling, or idea? Let's B.U.I.L.D. together.</h2>
+      <p>Available for speaking engagements, executive coaching, and transformational workshops for organizations and congregations.</p>
+      <div class="contact-detail">
+        <div class="eyebrow dark" style="margin-bottom:6px;">Booking</div>
+        <div>booking@drolga.info</div>
+      </div>
+      <div class="contact-detail">
+        <div class="eyebrow dark" style="margin-bottom:6px;">Based In</div>
+        <div>United States · Available Worldwide</div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell Olga about your event, audience, and dates..." required></textarea>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-solid">Send Message</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Olga Cerafima Gabrielle</div>
+        <p>Author, speaker, and life coach helping believers and leaders build lives of purpose, clarity, and lasting impact.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#books">Books</a>
+        <a href="#build">B.U.I.L.D. Framework</a>
+        <a href="#about">About</a>
+        <a href="#blog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="#">Facebook</a>
+        <a href="#">YouTube</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Hotspot Movement</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="#contact">Book an Engagement</a>
+        <a href="#">booking@drolga.info</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Olga Cerafima Gabrielle. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  const menuToggle = document.getElementById('menuToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  menuToggle.addEventListener('click', () => primaryNav.classList.toggle('open'));
+  document.querySelectorAll('.primary-nav a').forEach(a=>{
+    a.addEventListener('click', ()=> primaryNav.classList.remove('open'));
+  });
+
+  // Page-wide scroll reveal
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .book-row, .build-cell, .blog-item, .about-portrait, .about-copy, .contact-info, .contact-form, .movement-grid > div, .video-card, .mission blockquote, .newsletter .wrap > *'
+  );
+  revealTargets.forEach((el,i)=>{
+    el.classList.add('reveal');
+    el.style.transitionDelay = (Math.min(i%4,4) * 90) + 'ms';
+  });
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealTargets.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
